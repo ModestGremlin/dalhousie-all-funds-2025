@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8">
+    <title>Dalhousie Full Financial Ecosystem Sankey</title>
+
+    <script type="text/javascript" src="https://www.gstatic.com/charts/loader.js"></script>
+    <style>
+      body { background: #111; }
+      #sankey {
+        width: 98vw;
+        height: 1800px;
+        margin: auto;
+        background: #111;
+        border: 1px solid #333;
+      }
+    </style>
+
+    <script type="text/javascript">
+      google.charts.load('current', {'packages':['sankey']});
+      google.charts.setOnLoadCallback(drawChart);
+
+      function drawChart() {
+        var data = new google.visualization.DataTable();
+        data.addColumn('string', 'From');
+        data.addColumn('string', 'To');
+        data.addColumn('number', 'Amount');
+
+        data.addRows([
+          // =====================================================
+          //                 DALHOUSIE ECOSYSTEM
+          //        FULL ALL-FUNDS CONSOLIDATED FLOW MODEL
+          // =====================================================
+
+          // =====================================================
+          //                   REVENUE → FUND FLOWS
+          // =====================================================
+
+          ['Provincial Operating Grants', 'Operating Fund', 233100000],
+          ['Federal & Provincial Research Grants', 'Research Fund', 157317000],
+          ['Corporations & Foundations', 'Special Purpose Fund', 44144000],
+          ['Tuition (Credit)', 'Operating Fund', 262432000],
+          ['Tuition (Non-Credit & Fees)', 'Operating Fund', 33783000],
+          ['Gifts & Donations', 'Endowment Fund', 20911000],
+          ['Investment Income', 'Endowment Fund', 68582000],
+          ['Ancillary Sales & Services', 'Ancillary Fund', 53324000],
+          ['External Cost Recoveries', 'Operating Fund', 59293000],
+          ['Amortization of Deferred Capital Contributions', 'Capital Fund', 19644000],
+          ['General Revenue', 'Operating Fund', 14476000],
+
+          // =====================================================
+          //                OPERATING FUND → UNITS
+          // =====================================================
+
+          ['Operating Fund', 'Faculty of Arts & Social Sciences', 56665000],
+          ['Operating Fund', 'Faculty of Science', 47320000],
+          ['Operating Fund', 'Faculty of Engineering', 24768000],
+          ['Operating Fund', 'Faculty of Management', 16444000],
+          ['Operating Fund', 'Faculty of Computer Science', 15591000],
+          ['Operating Fund', 'Faculty of Health', 56624000],
+          ['Operating Fund', 'Faculty of Medicine (Operating Portion)', 25981000],
+          ['Operating Fund', 'Faculty of Dentistry', 9684000],
+          ['Operating Fund', 'Faculty of Law', 14648000],
+          ['Operating Fund', 'Faculty of Architecture & Planning', 6067000],
+          ['Operating Fund', 'Faculty of Agriculture', 13244000],
+
+          // ADMIN & SERVICE UNITS
+          ['Operating Fund', 'Library Services', 24491000],
+          ['Operating Fund', 'IT Services', 14600000],
+          ['Operating Fund', 'Student Services', 9066000],
+          ['Operating Fund', 'Facilities Management', 24252000],
+          ['Operating Fund', 'Communications & Government Relations', 4124000],
+          ['Operating Fund', 'Finance & Administration', 13218000],
+          ['Operating Fund', 'Human Resources', 10558000],
+          ['Operating Fund', 'President’s Office', 3445000],
+          ['Operating Fund', 'Central Administration', 49113000],
+
+          // =====================================================
+          //               RESEARCH FUND → RECIPIENTS
+          // =====================================================
+
+          ['Research Fund', 'Faculty of Medicine (Research)', 65400000],
+          ['Research Fund', 'Faculty of Science (Research)', 38200000],
+          ['Research Fund', 'Faculty of Engineering (Research)', 15500000],
+          ['Research Fund', 'Computer Science (Research)', 7500000],
+          ['Research Fund', 'Health (Research)', 12200000],
+          ['Research Fund', 'Agriculture (Research)', 6400000],
+          ['Research Fund', 'Other Research Units', 14917000],
+
+          // =====================================================
+          //                ENDOWMENT FUND → USES
+          // =====================================================
+
+          ['Endowment Fund', 'Scholarships & Bursaries', 32000000],
+          ['Endowment Fund', 'Academic Chairs & Research', 19500000],
+          ['Endowment Fund', 'Specific Restricted Programs', 17000000],
+
+          // =====================================================
+          //               ANCILLARY → COST CENTRES
+          // =====================================================
+
+          ['Ancillary Fund', 'Residence & Housing', 23000000],
+          ['Ancillary Fund', 'Food Services', 11000000],
+          ['Ancillary Fund', 'Bookstore', 4000000],
+          ['Ancillary Fund', 'Parking & Security Services', 5300000],
+          ['Ancillary Fund', 'Other Ancillary Operations', 10000000],
+
+          // =====================================================
+          //                CAPITAL FUND → EXPENSES
+          // =====================================================
+
+          ['Capital Fund', 'Amortization of Capital Assets', 49122000],
+          ['Capital Fund', 'Capital Projects & Renewals', 26000000],
+
+          // =====================================================
+          //               SPECIAL PURPOSE → EXPENDITURES
+          // =====================================================
+
+          ['Special Purpose Fund', 'Targeted Scholarships', 7800000],
+          ['Special Purpose Fund', 'Restricted Program Support', 20400000],
+          ['Special Purpose Fund', 'Community & External Partnerships', 15900000],
+
+          // =====================================================
+          //                   EXPENSE CATEGORIES
+          // =====================================================
+
+          ['Operating Fund', 'Salaries & Benefits (Operating)', 404000000],
+          ['Research Fund', 'Salaries & Benefits (Research)', 56538000],
+          ['Special Purpose Fund', 'Program Delivery Costs', 17800000],
+          ['Ancillary Fund', 'Ancillary Cost of Sales', 3950000],
+          ['Operating Fund', 'Utilities & Taxes', 22376000],
+          ['Operating Fund', 'Externally Contracted Services', 116715000],
+          ['Operating Fund', 'Travel', 17211000],
+
+          // =====================================================
+          //                   FINAL SURPLUS
+          // =====================================================
+
+          ['All Funds Combined', 'Annual Surplus', 54945000]
+        ]);
+
+        var options = {
+          sankey: {
+            link: { colorMode: 'gradient' },
+            node: {
+              label: { fontName: 'Arial', fontSize: 14, color: '#fff' },
+              nodePadding: 20,
+              width: 20
+            }
+          },
+          backgroundColor: '#111'
+        };
+
+        var chart = new google.visualization.Sankey(document.getElementById('sankey'));
+        chart.draw(data, options);
+      }
+    </script>
+  </head>
+
+  <body>
+    <div id="sankey"></div>
+  </body>
+</html>
